@@ -1,0 +1,77 @@
+:root {
+    --bg-dark: #020205;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --neon-blue: #00f2ff;
+    --neon-pink: #ff00c8;
+    --text-white: #ffffff;
+    --text-dim: #a0a0a0;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    background-color: var(--bg-dark); 
+    color: var(--text-white); 
+    font-family: 'Inter', sans-serif; 
+    overflow-x: hidden;
+}
+
+.view { min-height: 100vh; transition: 0.4s; }
+.hidden { display: none !important; opacity: 0; }
+
+/* --- BOTONES --- */
+.btn-neon {
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+    border: none; padding: 12px 28px; border-radius: 8px; color: white;
+    font-weight: 700; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+.btn-neon:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255, 0, 200, 0.5); }
+.btn-neon.full { width: 100%; margin-top: 15px; }
+
+.btn-ghost { background: none; border: 1px solid var(--border); color: white; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+.btn-link { background: none; border: none; color: var(--text-dim); margin-top: 20px; cursor: pointer; text-decoration: underline; }
+
+/* --- LANDING --- */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 25px 5%; border-bottom: 1px solid var(--border); }
+.logo { font-size: 1.8rem; font-weight: 800; letter-spacing: -1px; }
+.logo span { color: var(--neon-blue); }
+
+.hero { text-align: center; padding: 120px 10%; background: radial-gradient(circle at center, #11112b, var(--bg-dark)); }
+.hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 25px; }
+.neon-text { color: var(--neon-blue); text-shadow: 0 0 20px var(--neon-blue); }
+.hero p { font-size: 1.3rem; color: var(--text-dim); max-width: 800px; margin: 0 auto 40px; }
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 60px 5%; }
+.feat-card { background: var(--bg-card); padding: 40px; border-radius: 20px; border: 1px solid var(--border); transition: 0.3s; }
+.feat-card:hover { border-color: var(--neon-blue); transform: translateY(-10px); }
+.icon { font-size: 3rem; margin-bottom: 20px; }
+
+/* --- DASHBOARD --- */
+.admin-layout { display: flex; height: 100vh; }
+.sidebar { width: 280px; background: rgba(0,0,0,0.3); border-right: 1px solid var(--border); padding: 30px 20px; display: flex; flex-direction: column; }
+
+.menu-item { 
+    width: 100%; text-align: left; background: none; border: none; color: var(--text-dim); 
+    padding: 15px; border-radius: 12px; cursor: pointer; margin-bottom: 8px; font-size: 1rem; transition: 0.3s;
+}
+.menu-item.active { background: var(--bg-card); color: var(--neon-blue); border-left: 4px solid var(--neon-blue); }
+
+.admin-body { flex: 1; display: flex; flex-direction: column; background: #05050a; }
+.admin-header { padding: 20px 40px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+
+.search-bar input { background: var(--bg-card); border: 1px solid var(--border); padding: 10px 20px; border-radius: 30px; color: white; width: 300px; }
+
+.admin-scroll { padding: 40px; overflow-y: auto; flex: 1; }
+
+/* TABLAS Y CARDS */
+.glass-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 25px; }
+.stat-card { text-align: center; }
+.stat-card h3 { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 10px; }
+.stat-card p { font-size: 2.2rem; font-weight: 800; color: var(--neon-blue); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+th { text-align: left; padding: 15px; border-bottom: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; }
+td { padding: 18px 15px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+
+.status-tag { background: rgba(0, 242, 255, 0.1); color: var(--neon-blue); padding: 5px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; }

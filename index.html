@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VendeMás.io | Plataforma de Comercio Galáctico</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main id="view-landing" class="view">
+        <nav class="navbar">
+            <div class="logo">Vende<span>Más</span></div>
+            <div class="nav-links">
+                <a href="#features">Funciones</a>
+                <a href="#pricing">Precios</a>
+                <button class="btn-ghost" onclick="showPage('view-auth')">Log In</button>
+                <button class="btn-neon" onclick="showPage('view-auth')">Empezar ahora</button>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <h1>El sistema operativo para <br><span class="neon-text">tu negocio digital</span></h1>
+            <p>Vende en cualquier lugar, gestiona desde un solo punto y escala con inteligencia artificial. La infraestructura del mañana, hoy.</p>
+            <div class="hero-btns">
+                <button class="btn-neon large" onclick="showPage('view-auth')">Crear mi tienda gratis</button>
+                <span class="trust">Utilizado por +500,000 marcas</span>
+            </div>
+        </section>
+
+        <section id="features" class="features-grid">
+            <div class="feat-card">
+                <div class="icon">🚀</div>
+                <h3>Velocidad Cuántica</h3>
+                <p>Tu tienda carga en menos de 100ms. No pierdas ni una venta por lentitud.</p>
+            </div>
+            <div class="feat-card">
+                <div class="icon">💳</div>
+                <h3>Pagos Globales</h3>
+                <p>Acepta cripto, tarjetas y transferencias en segundos con seguridad nivel bancario.</p>
+            </div>
+            <div class="feat-card">
+                <div class="icon">🤖</div>
+                <h3>IA Predictiva</h3>
+                <p>Nuestro algoritmo te dice qué stock comprar antes de que se agote.</p>
+            </div>
+        </section>
+    </main>
+
+    <section id="view-auth" class="view hidden">
+        <div class="auth-container">
+            <div class="glass-card auth-box">
+                <h2>Inicializar Nodo de Venta</h2>
+                <p>Configura tu identidad comercial para comenzar.</p>
+                <form id="reg-form">
+                    <div class="input-group">
+                        <label>Nombre de tu Marca</label>
+                        <input type="text" id="store-name" placeholder="Ej: CyberStyle" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Corporativo</label>
+                        <input type="email" placeholder="admin@tuempresa.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña Maestra</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-neon full">Activar Dashboard</button>
+                </form>
+                <button class="btn-link" onclick="showPage('view-landing')">← Volver al portal</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="view-admin" class="view hidden">
+        <div class="admin-layout">
+            <aside class="sidebar">
+                <div class="sidebar-top">
+                    <div class="logo">VM<span>.io</span></div>
+                </div>
+                <nav class="side-menu">
+                    <button class="menu-item active" onclick="loadTab('home', this)">🏠 Panel Principal</button>
+                    <button class="menu-item" onclick="loadTab('products', this)">📦 Productos</button>
+                    <button class="menu-item" onclick="loadTab('orders', this)">💎 Pedidos</button>
+                    <button class="menu-item" onclick="loadTab('customers', this)">👥 Clientes</button>
+                    <button class="menu-item" onclick="loadTab('analytics', this)">📊 Estadísticas</button>
+                </nav>
+                <div class="sidebar-footer">
+                    <button class="btn-logout" onclick="location.reload()">Cerrar Nodo</button>
+                </div>
+            </aside>
+
+            <main class="admin-body">
+                <header class="admin-header">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar pedidos, productos...">
+                    </div>
+                    <div class="admin-profile">
+                        <span id="display-store-name">TIENDA ALPHA</span>
+                        <div class="status-dot"></div>
+                    </div>
+                </header>
+
+                <div id="dynamic-content" class="admin-scroll">
+                    </div>
+            </main>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
